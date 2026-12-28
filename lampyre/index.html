@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lampyre : confidentialité et assistance | Choukapi</title>
+<meta name="description" content="Confidentialité et assistance du jeu Lampyre, édité par Choukapi SAS.">
+<link rel="icon" href="icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#ff2e93; --yellow:#ffd400; --cyan:#00e5ff; --lime:#b6ff00;
+    --purple:#8a2be2; --ink:#14081f; --ink2:#1d0c2b;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  body{ font-family:'Fredoka', sans-serif; background:var(--ink); color:#fff; overflow-x:hidden; }
+  a{ color:var(--cyan); }
+  a:focus-visible{ outline:3px solid var(--lime); outline-offset:4px; border-radius:6px; }
+
+  .topbar{
+    position:absolute; top:0; left:0; width:100%; z-index:5;
+    display:flex; align-items:center; justify-content:space-between; padding:.8rem 1.6rem;
+  }
+  .brand{
+    font-family:'Bungee', cursive; font-size:clamp(1.4rem, 3.5vw, 2rem); color:#fff; text-decoration:none;
+    text-shadow:2px 2px 0 var(--pink), 4px 4px 0 var(--purple);
+    display:flex; align-items:center; gap:.55rem; transition:transform .2s ease;
+  }
+  .brand:hover{ transform:scale(1.06) rotate(-2deg); }
+  .brand svg{ width:1.9em; height:1.9em; margin-top:.3em; }
+  .lang{ color:#fff; font-weight:600; text-decoration:none; border-bottom:3px solid var(--lime); }
+
+  .hero{
+    position:relative; overflow:hidden; text-align:center; padding:8.5rem 1.6rem 6rem;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,46,147,.35), transparent 45%),
+      radial-gradient(circle at 80% 30%, rgba(0,229,255,.30), transparent 45%),
+      radial-gradient(ellipse 90% 55% at 50% 92%, rgba(182,255,0,.26), transparent 75%),
+      var(--ink);
+  }
+  .hero::after{
+    content:''; position:absolute; left:0; right:0; bottom:0; height:120px;
+    background:linear-gradient(to bottom, rgba(20,8,31,0), var(--ink));
+  }
+  .hero > *{ position:relative; z-index:2; }
+  .hero .blob{
+    position:absolute; z-index:1; border-radius:50%; filter:blur(8px); opacity:.55;
+    mix-blend-mode:screen; animation:float 9s ease-in-out infinite;
+  }
+  .b1{ width:150px; height:150px; background:var(--pink);   top:20%; left:7%; }
+  .b2{ width:110px; height:110px; background:var(--cyan);   top:58%; left:82%; animation-delay:-2s; }
+  .b3{ width:90px;  height:90px;  background:var(--yellow); top:20%; left:84%; animation-delay:-4s; }
+  .b4{ width:120px; height:120px; background:var(--lime);   top:64%; left:12%; animation-delay:-6s; }
+  @keyframes float{ 0%,100%{ transform:translate(0,0) scale(1); } 50%{ transform:translate(20px,-30px) scale(1.12); } }
+  .icon{ width:132px; height:132px; border-radius:30px; border:3px solid rgba(255,255,255,.16); box-shadow:0 18px 50px rgba(0,0,0,.5); }
+  h1{
+    font-family:'Bungee', cursive; font-weight:400; font-size:clamp(2.4rem, 11vw, 6rem); line-height:1; margin-top:1.4rem;
+    text-shadow:3px 3px 0 var(--pink), 6px 6px 0 var(--purple), 9px 9px 0 rgba(0,0,0,.3);
+  }
+  .hero p{ margin-top:1.4rem; font-size:clamp(1rem, 3vw, 1.4rem); font-weight:500; letter-spacing:.05em; }
+
+  section{ max-width:1000px; margin:0 auto; padding:3.5rem 1.6rem; }
+  .kicker{
+    display:inline-block; font-weight:700; letter-spacing:.25em; text-transform:uppercase; font-size:.8rem;
+    padding:.4rem 1rem; border-radius:999px; margin-bottom:1.2rem;
+    background:rgba(255,255,255,.06); border:2px solid var(--cyan); color:var(--cyan);
+  }
+  h2{ font-family:'Bungee', cursive; font-weight:400; font-size:clamp(1.6rem, 5.5vw, 3rem); line-height:1.1; margin-bottom:1.2rem; }
+  h2 em{ font-style:normal; color:var(--yellow); }
+  .lead{ font-size:clamp(1.05rem, 2.5vw, 1.25rem); line-height:1.7; max-width:680px; }
+  .cards{ display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:1.4rem; margin:2.2rem 0 3rem; }
+  .card{ background:rgba(255,255,255,.04); border:2px solid var(--accent); border-radius:22px; padding:1.6rem; }
+  .card h3{ font-size:1.2rem; margin-bottom:.5rem; color:var(--accent); }
+  .card p{ line-height:1.6; }
+  .contact{
+    font-family:'Bungee', cursive; font-size:clamp(.95rem, 3vw, 1.3rem); text-decoration:none; color:var(--ink);
+    background:var(--yellow); padding:1rem 1.6rem; border-radius:16px; box-shadow:0 8px 0 #c9a800;
+    display:inline-block; margin-top:1.4rem; transition:all .15s ease;
+  }
+  .contact:hover{ transform:translateY(-3px); background:var(--lime); box-shadow:0 11px 0 #7da800; }
+  .band{ background:linear-gradient(180deg, var(--ink), var(--ink2)); }
+  footer{ text-align:center; padding:2.5rem 1.6rem 3rem; font-size:.95rem; line-height:1.8; background:var(--ink2); }
+  @media (prefers-reduced-motion:reduce){ *{ animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a href="https://choukapi.com/" class="brand">
+    <svg viewBox="-52 -55 104 104" aria-hidden="true">
+      <path d="M0 -52 c25 0 41 19 41 46 c0 16 4 17 4 26 c0 7 -8 5 -14 3 c-10 -3 -13 4 -31 4 c-18 0 -21 -7 -31 -4 c-6 2 -14 4 -14 -3 c0 -9 4 -10 4 -26 c0 -27 16 -46 41 -46 z" fill="#ff2e93"/>
+      <circle cx="-13" cy="-12" r="12" fill="#fff"/><circle cx="13" cy="-12" r="12" fill="#fff"/>
+      <circle cx="-10" cy="-9" r="5.5" fill="#14081f"/><circle cx="16" cy="-9" r="5.5" fill="#14081f"/>
+      <path d="M-9 9 q9 8 18 0" fill="none" stroke="#14081f" stroke-width="3.2" stroke-linecap="round"/>
+    </svg>
+    <span>CHOUKAPI</span>
+  </a>
+  <a href="#english" class="lang" lang="en">English</a>
+</header>
+
+<div class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+  <img class="icon" src="icone.png" alt="Icône de Lampyre" width="132" height="132">
+  <h1>Lampyre</h1>
+  <p>Confidentialité et assistance</p>
+</div>
+
+<main>
+<section>
+  <span class="kicker">Confidentialité</span>
+  <h2>Zéro pub, <em>zéro suivi</em></h2>
+  <p class="lead">Le jeu ne collecte aucune donnée personnelle, n'affiche aucune publicité et ne suit pas les joueurs.</p>
+  <div class="cards">
+    <div class="card" style="--accent:var(--lime)">
+      <h3>Sur ton iPhone</h3>
+      <p>Ta progression et tes réglages restent sur l'appareil. Ils disparaissent avec le jeu quand tu le supprimes.</p>
+    </div>
+    <div class="card" style="--accent:var(--cyan)">
+      <h3>Le classement mondial</h3>
+      <p>S'il est activé, ton meilleur score et ton niveau sont envoyés à Game Center, un service d'Apple, et apparaissent avec ton pseudonyme Game Center. Il se coupe dans les réglages du jeu.</p>
+    </div>
+    <div class="card" style="--accent:var(--pink)">
+      <h3>Côté Apple</h3>
+      <p>Les données confiées à Game Center relèvent de la <a href="https://www.apple.com/fr/legal/privacy/">politique de confidentialité d'Apple</a>.</p>
+    </div>
+  </div>
+  <span class="kicker" style="border-color:var(--lime);color:var(--lime)">Assistance</span>
+  <h2>Un <em>problème</em> ?</h2>
+  <p class="lead">Une question, un bug, une idée : écris-nous. Ton adresse et ton message ne servent qu'à te répondre.</p>
+  <a class="contact" href="https://choukapi.com/#contact">Nous écrire</a>
+</section>
+
+<div class="band" id="english" lang="en">
+<section>
+  <span class="kicker">Privacy</span>
+  <h2>No ads, <em>no tracking</em></h2>
+  <p class="lead">The game collects no personal data, shows no ads and does not track players.</p>
+  <div class="cards">
+    <div class="card" style="--accent:var(--lime)">
+      <h3>On your iPhone</h3>
+      <p>Your progress and settings stay on the device. They are removed with the game when you delete it.</p>
+    </div>
+    <div class="card" style="--accent:var(--cyan)">
+      <h3>The world ranking</h3>
+      <p>If it is on, your best score and level are sent to Game Center, a service run by Apple, and appear with your Game Center nickname. You can turn it off in the game settings.</p>
+    </div>
+    <div class="card" style="--accent:var(--pink)">
+      <h3>On Apple's side</h3>
+      <p>Data held by Game Center is covered by <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</p>
+    </div>
+  </div>
+  <span class="kicker" style="border-color:var(--lime);color:var(--lime)">Support</span>
+  <h2>Need a <em>hand</em>?</h2>
+  <p class="lead">A question, a bug, an idea: write to us. Your address and message are only used to reply to you.</p>
+  <a class="contact" href="https://choukapi.com/#contact">Write to us</a>
+</section>
+</div>
+</main>
+
+<footer>Lampyre est édité par Choukapi SAS. <a href="https://choukapi.com/">Mentions légales sur choukapi.com</a></footer>
+
+<script>
+// Même protection que l'accueil : l'adresse n'est jamais en clair dans la page.
+(function () {
+  var address = ['f', 'r', 'e', 'd'].join('') + String.fromCharCode(64) + ['choukapi', 'com'].join('.');
+  document.querySelectorAll('.contact').forEach(function (link) {
+    link.href = 'mailto:' + address;
+    link.textContent = address;
+  });
+})();
+</script>
+</body>
+</html>
